@@ -9,34 +9,34 @@
   },
   "groups": {
     "A": [
-      {"name": "韻竹", "level": "B", "photo": "images/A01.jpg"},
-      {"name": "岳岳", "level": "S", "photo": "images/A02.jpg"},
-      {"name": "延承", "level": "C", "photo": "images/A03.jpg"}
+      {"name": "韻竹", "level": "B", "photo": "data/images/A01.jpg"},
+      {"name": "岳岳", "level": "S", "photo": "data/images/A02.jpg"},
+      {"name": "延承", "level": "C", "photo": "data/images/A03.jpg"}
     ],
     "B": [
-      {"name": "怡安", "level": "C", "photo": "images/B01.jpg"},
-      {"name": "柏九", "level": "A", "photo": "images/B02.jpg"},
-      {"name": "兔兔", "level": "C", "photo": "images/B03.jpg"}
+      {"name": "怡安", "level": "C", "photo": "data/images/B01.jpg"},
+      {"name": "柏九", "level": "A", "photo": "data/images/B02.JPG"},
+      {"name": "兔兔", "level": "C", "photo": "data/images/B03.JPG"}
     ],
     "C": [
-      {"name": "柏維", "level": "S", "photo": "images/C01.jpg"},
-      {"name": "皮卡", "level": "D", "photo": "images/C02.jpg"},
-      {"name": "馨葶", "level": "A", "photo": "images/C03.jpg"}
+      {"name": "柏維", "level": "S", "photo": "data/images/C01.jpg"},
+      {"name": "皮卡", "level": "D", "photo": "data/images/C02.JPG"},
+      {"name": "馨葶", "level": "A", "photo": "data/images/C03.jpg"}
     ],
     "D": [
-      {"name": "百翰", "level": "B", "photo": "images/D01.jpg"},
-      {"name": "菁晶", "level": "B", "photo": "images/D02.jpg"},
-      {"name": "阿剛", "level": "B", "photo": "images/D03.jpg"}
+      {"name": "百翰", "level": "B", "photo": "data/images/D01.JPG"},
+      {"name": "菁晶", "level": "B", "photo": "data/images/D02.JPG"},
+      {"name": "阿剛", "level": "B", "photo": "data/images/D03.jpg"}
     ],
     "E": [
-      {"name": "偲庭", "level": "B", "photo": "images/E01.jpg"},
-      {"name": "豐茗", "level": "A", "photo": "images/E02.jpg"},
-      {"name": "博年", "level": "C", "photo": "images/E03.jpg"}
+      {"name": "偲庭", "level": "B", "photo": "data/images/E01.jpg"},
+      {"name": "豐茗", "level": "A", "photo": "data/images/E02.jpg"},
+      {"name": "博年", "level": "C", "photo": "data/images/E03.jpg"}
     ],
     "F": [
-      {"name": "建潤", "level": "B", "photo": "images/F01.jpg"},
-      {"name": "建鋐", "level": "B", "photo": "images/F02.jpg"},
-      {"name": "其亨", "level": "B", "photo": "images/F03.jpg"}
+      {"name": "建潤", "level": "B", "photo": "data/images/F01.JPG"},
+      {"name": "建鋐", "level": "B", "photo": "data/images/F02.jpg"},
+      {"name": "其亨", "level": "B", "photo": "data/images/F03.jpg"}
     ]
   }
 }
