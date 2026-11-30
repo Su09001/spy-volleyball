@@ -1,51 +1,851 @@
+
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#132b26">
-<title>主持人抽籤｜間諜盃</title>
-<link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#205a48">
+<title>間諜盃｜主持人抽籤</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --green: #205a48;
+    --dark: #142c26;
+    --bg: #f4f3ed;
+    --border: #dfe5db;
+    --muted: #718078;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--dark);
+    font-family: system-ui, -apple-system,
+                 "Noto Sans TC", sans-serif;
+}
+
+.app {
+    max-width: 850px;
+    margin: auto;
+    padding: 16px;
+}
+
+header {
+    text-align: center;
+    padding: 25px 0;
+}
+
+.eyebrow {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: var(--green);
+}
+
+h1 {
+    font-size: 42px;
+    margin: 8px 0;
+}
+
+header p {
+    color: var(--muted);
+    margin: 0;
+}
+
+.panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 5px 20px #00000006;
+}
+
+h2 {
+    font-size: 19px;
+    margin: 0 0 15px;
+}
+
+.teams {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.team {
+    background: #f8faf5;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    min-width: 0;
+}
+
+.team-title {
+    text-align: center;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.selects {
+    display: flex;
+    gap: 6px;
+}
+
+select {
+    width: 50%;
+    min-width: 0;
+    padding: 10px 4px;
+    font-size: 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: white;
+    color: var(--dark);
+}
+
+.players {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 12px;
+}
+
+.player {
+    text-align: center;
+    background: #eaf0e6;
+    border-radius: 7px;
+    padding: 8px 3px;
+    font-size: 14px;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.draw-button {
+    width: 100%;
+    margin-top: 18px;
+    padding: 16px 8px;
+    border: none;
+    border-radius: 12px;
+    background: var(--green);
+    color: white;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.draw-button:active {
+    transform: scale(0.98);
+}
+
+.draw-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.warning {
+    color: #b64b3c;
+    font-size: 13px;
+    text-align: center;
+    margin-top: 8px;
+}
+
+.results {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.spy-card {
+    text-align: center;
+    padding: 20px 8px;
+    background: #f4f7ef;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.side-label {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.photo {
+    width: 120px;
+    height: 120px;
+    max-width: 100%;
+    margin: 15px auto;
+    background: #dce8d5;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--green);
+    font-size: 40px;
+    font-weight: bold;
+}
+
+.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.spy-name {
+    font-size: 27px;
+    font-weight: 900;
+}
+
+.spy-group {
+    margin-top: 5px;
+    color: var(--muted);
+}
+
+.reveal {
+    animation: reveal 0.45s ease-out;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.history-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.history-header h2 {
+    margin: 0;
+}
+
+.clear-button {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 10px;
+    color: var(--muted);
+}
+
+.history-item {
+    border-top: 1px solid var(--border);
+    padding: 12px 0;
+}
+
+.history-match {
+    font-weight: 800;
+    font-size: 15px;
+}
+
+.history-spies {
+    margin-top: 4px;
+    font-size: 14px;
+}
+
+.history-time {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.empty {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.hidden {
+    display: none;
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 10px 0 25px;
+}
+
+@media (max-width: 480px) {
+    .app {
+        padding: 10px;
+    }
+
+    .panel {
+        padding: 14px;
+    }
+
+    .teams, .results {
+        gap: 8px;
+    }
+
+    .team {
+        padding: 8px;
+    }
+
+    .player {
+        font-size: 13px;
+    }
+
+    .photo {
+        width: 100px;
+        height: 100px;
+    }
+
+    .spy-name {
+        font-size: 23px;
+    }
+}
+</style>
 </head>
+
 <body>
+
 <div class="app">
-<header>
-  <div class="eyebrow">VOLLEYBALL · SPY GAME</div>
-  <h1>間諜盃 <span>🏐</span></h1>
-  <p>有人在裝弱？兩隊各抽一位間諜。</p>
-</header>
-<section class="panel setup">
-<h2>① 選擇本場對戰組別</h2>
-<p class="hint">每隊選兩組，共 6 人。兩隊不可重複選組。</p>
-<div class="side-config">
-  <div class="side-box">
-    <h3>隊伍 1</h3>
-    <div class="selects"><select id="side1a"></select><select id="side1b"></select></div>
-    <div id="preview1" class="preview"></div>
-  </div>
-  <div class="vs">VS</div>
-  <div class="side-box">
-    <h3>隊伍 2</h3>
-    <div class="selects"><select id="side2a"></select><select id="side2b"></select></div>
-    <div id="preview2" class="preview"></div>
-  </div>
+
+    <header>
+        <div class="eyebrow">
+            VOLLEYBALL · SPY GAME
+        </div>
+        <h1>🏐 間諜盃</h1>
+        <p>有人在裝弱？</p>
+    </header>
+
+    <section class="panel">
+        <h2>① 選擇對戰組別</h2>
+
+        <div class="teams">
+
+            <div class="team">
+                <div class="team-title">隊伍 1</div>
+                <div class="selects">
+                    <select id="team1a" aria-label="隊伍1第一組"></select>
+                    <select id="team1b" aria-label="隊伍1第二組"></select>
+                </div>
+                <div class="players" id="players1"></div>
+            </div>
+
+            <div class="team">
+                <div class="team-title">隊伍 2</div>
+                <div class="selects">
+                    <select id="team2a" aria-label="隊伍2第一組"></select>
+                    <select id="team2b" aria-label="隊伍2第二組"></select>
+                </div>
+                <div class="players" id="players2"></div>
+            </div>
+
+        </div>
+
+        <button class="draw-button" id="drawBtn" disabled>
+            🎲 同時抽出兩隊間諜
+        </button>
+
+        <div class="warning" id="warning">
+            正在讀取球員名單……
+        </div>
+    </section>
+
+    <section class="panel hidden" id="result">
+        <h2>② 本場間諜揭曉</h2>
+
+        <div class="results">
+
+            <div class="spy-card" id="spy1">
+                <div class="side-label">隊伍 1</div>
+                <div class="photo"></div>
+                <div class="spy-name"></div>
+                <div class="spy-group"></div>
+            </div>
+
+            <div class="spy-card" id="spy2">
+                <div class="side-label">隊伍 2</div>
+                <div class="photo"></div>
+                <div class="spy-name"></div>
+                <div class="spy-group"></div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="panel">
+
+        <div class="history-header">
+            <h2>③ 抽籤紀錄</h2>
+            <button class="clear-button" id="clearBtn">
+                清除紀錄
+            </button>
+        </div>
+
+        <div id="history"></div>
+
+    </section>
+
+    <footer>VOLLEYBALL SPY GAME</footer>
+
 </div>
-<button id="drawBtn" class="primary">🎲 同時抽出兩隊間諜</button>
-<div id="warning" class="warning"></div>
-</section>
-<section id="result" class="panel result hidden">
-<h2>② 本場間諜結果</h2>
-<div class="results">
-  <div class="spy-card" id="spy1"><div class="side-label">隊伍 1</div><div class="spy-photo"></div><div class="spy-name">—</div><div class="spy-meta"></div><div class="prob"></div></div>
-  <div class="spy-card" id="spy2"><div class="side-label">隊伍 2</div><div class="spy-photo"></div><div class="spy-name">—</div><div class="spy-meta"></div><div class="prob"></div></div>
-</div>
-<p class="result-note">主持人畫面：請勿直接投影或分享此頁給參賽者。</p>
-</section>
-<section class="panel history">
-<div class="history-head"><h2>抽籤紀錄</h2><button id="clearHistory" class="ghost">清除紀錄</button></div>
-<div id="historyList"><p class="hint">尚無紀錄。</p></div>
-</section>
-<footer>權重：S 6 · A 5 · B 4 · C 3 · D 1 ｜紀錄保存在這台裝置的瀏覽器</footer>
-</div>
-<script src="app.js"></script>
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+const SELECT_IDS = [
+    "team1a",
+    "team1b",
+    "team2a",
+    "team2b"
+];
+
+const HISTORY_KEY = "volleyball_spy_history_v2";
+const MATCH_KEY = "volleyball_spy_match_v2";
+
+let playerData = null;
+
+
+// Load player data from GitHub JSON
+async function loadPlayers() {
+
+    try {
+        const response = await fetch(
+            "./data/players.json",
+            { cache: "no-store" }
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to load player data");
+        }
+
+        playerData = await response.json();
+
+        if (!playerData.groups || !playerData.weights) {
+            throw new Error("Invalid player data");
+        }
+
+        const groupNames = Object.keys(playerData.groups);
+
+        SELECT_IDS.forEach(id => {
+
+            const select = $(id);
+            select.replaceChildren();
+
+            groupNames.forEach(group => {
+
+                const option = document.createElement("option");
+
+                option.value = group;
+                option.textContent = group + " 組";
+
+                select.appendChild(option);
+
+            });
+
+        });
+
+        let defaults = ["A", "B", "C", "D"];
+
+        try {
+            const saved = JSON.parse(
+                localStorage.getItem(MATCH_KEY)
+            );
+
+            if (
+                Array.isArray(saved) &&
+                saved.length === 4 &&
+                saved.every(g => groupNames.includes(g)) &&
+                new Set(saved).size === 4
+            ) {
+                defaults = saved;
+            }
+        } catch (error) {
+            // Use default groups
+        }
+
+        SELECT_IDS.forEach((id, index) => {
+            $(id).value = defaults[index];
+        });
+
+        updateTeams();
+
+    } catch (error) {
+
+        $("warning").textContent =
+            "無法讀取球員名單，請檢查 players.json。";
+
+        $("drawBtn").disabled = true;
+
+        console.error(error);
+
+    }
+}
+
+
+// Get the selected groups
+function getSelectedGroups() {
+
+    return SELECT_IDS.map(id => $(id).value);
+
+}
+
+
+// Get all six players of a team
+function getTeam(teamNumber) {
+
+    const ids = teamNumber === 1
+        ? ["team1a", "team1b"]
+        : ["team2a", "team2b"];
+
+    return ids.flatMap(id => {
+
+        const group = $(id).value;
+
+        return (playerData.groups[group] || [])
+            .map(player => ({
+                ...player,
+                group: group,
+                weight: Number(
+                    playerData.weights[player.level]
+                )
+            }));
+
+    });
+
+}
+
+
+// Update player names and validate the matchup
+function updateTeams() {
+
+    if (!playerData) return;
+
+    const selected = getSelectedGroups();
+
+    const uniqueGroups =
+        new Set(selected).size === 4;
+
+    [1, 2].forEach(teamNumber => {
+
+        const container = $("players" + teamNumber);
+
+        container.replaceChildren();
+
+        getTeam(teamNumber).forEach(player => {
+
+            const div = document.createElement("div");
+
+            div.className = "player";
+            div.textContent = player.name;
+
+            container.appendChild(div);
+
+        });
+
+    });
+
+    const team1 = getTeam(1);
+    const team2 = getTeam(2);
+
+    const validPlayers =
+        team1.length === 6 &&
+        team2.length === 6 &&
+        [...team1, ...team2].every(player =>
+            Number.isFinite(player.weight) &&
+            player.weight > 0
+        );
+
+    if (!uniqueGroups) {
+
+        $("warning").textContent =
+            "四個組別不可重複！";
+
+    } else if (!validPlayers) {
+
+        $("warning").textContent =
+            "球員人數或資料設定有誤。";
+
+    } else {
+
+        $("warning").textContent = "";
+
+        try {
+            localStorage.setItem(
+                MATCH_KEY,
+                JSON.stringify(selected)
+            );
+        } catch (error) {
+            // Storage may be unavailable
+        }
+
+    }
+
+    $("drawBtn").disabled =
+        !uniqueGroups || !validPlayers;
+
+    // Hide old results when teams are changed
+    $("result").classList.add("hidden");
+
+}
+
+
+// Weighted random draw
+function weightedDraw(players) {
+
+    const totalWeight = players.reduce(
+        (sum, player) => sum + player.weight,
+        0
+    );
+
+    let random = Math.random() * totalWeight;
+
+    for (const player of players) {
+
+        random -= player.weight;
+
+        if (random < 0) {
+            return player;
+        }
+
+    }
+
+    return players[players.length - 1];
+
+}
+
+
+// Display the selected spy
+function showSpy(cardId, player) {
+
+    const card = $(cardId);
+    const photo = card.querySelector(".photo");
+
+    photo.replaceChildren();
+
+    // Default avatar
+    photo.textContent = player.name.slice(0, 1);
+
+    // Load photo only after the player is selected
+    if (player.photo) {
+
+        const img = document.createElement("img");
+
+        img.alt = player.name;
+
+        img.onload = () => {
+            photo.replaceChildren(img);
+        };
+
+        img.onerror = () => {
+            // Keep default avatar if the photo is missing
+        };
+
+        img.src = player.photo;
+
+    }
+
+    card.querySelector(".spy-name").textContent =
+        player.name;
+
+    card.querySelector(".spy-group").textContent =
+        player.group + " 組";
+
+}
+
+
+// Draw both spies
+function drawSpies() {
+
+    if (!playerData || $("drawBtn").disabled) return;
+
+    const team1 = getTeam(1);
+    const team2 = getTeam(2);
+
+    const spy1 = weightedDraw(team1);
+    const spy2 = weightedDraw(team2);
+
+    showSpy("spy1", spy1);
+    showSpy("spy2", spy2);
+
+    const result = $("result");
+
+    result.classList.remove("hidden");
+
+    result.classList.remove("reveal");
+    void result.offsetWidth;
+    result.classList.add("reveal");
+
+    const groups = getSelectedGroups();
+
+    // Save only names and groups, not strength information
+    saveHistory({
+        time: new Date().toISOString(),
+        match:
+            groups[0] + "+" + groups[1] +
+            " VS " +
+            groups[2] + "+" + groups[3],
+        spies: [
+            {
+                name: spy1.name,
+                group: spy1.group
+            },
+            {
+                name: spy2.name,
+                group: spy2.group
+            }
+        ]
+    });
+
+    renderHistory();
+
+    result.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+    });
+
+}
+
+
+// Read draw history
+function getHistory() {
+
+    try {
+
+        const history = JSON.parse(
+            localStorage.getItem(HISTORY_KEY) || "[]"
+        );
+
+        return Array.isArray(history) ? history : [];
+
+    } catch (error) {
+
+        return [];
+
+    }
+
+}
+
+
+// Save draw history
+function saveHistory(record) {
+
+    const history = getHistory();
+
+    history.unshift(record);
+
+    try {
+
+        localStorage.setItem(
+            HISTORY_KEY,
+            JSON.stringify(history.slice(0, 100))
+        );
+
+    } catch (error) {
+
+        $("warning").textContent =
+            "抽籤成功，但瀏覽器無法儲存紀錄。";
+
+    }
+
+}
+
+
+// Render draw history
+function renderHistory() {
+
+    const history = getHistory();
+    const container = $("history");
+
+    container.replaceChildren();
+
+    if (history.length === 0) {
+
+        const empty = document.createElement("div");
+
+        empty.className = "empty";
+        empty.textContent = "尚無抽籤紀錄";
+
+        container.appendChild(empty);
+
+        return;
+
+    }
+
+    history.forEach(record => {
+
+        const item = document.createElement("div");
+        item.className = "history-item";
+
+        const match = document.createElement("div");
+        match.className = "history-match";
+        match.textContent = record.match;
+
+        const spies = document.createElement("div");
+        spies.className = "history-spies";
+        spies.textContent =
+            record.spies[0].group + "組・" +
+            record.spies[0].name +
+            " ／ " +
+            record.spies[1].group + "組・" +
+            record.spies[1].name;
+
+        const time = document.createElement("div");
+        time.className = "history-time";
+        time.textContent = new Date(
+            record.time
+        ).toLocaleString("zh-TW", {
+            hour12: false
+        });
+
+        item.append(match, spies, time);
+
+        container.appendChild(item);
+
+    });
+
+}
+
+
+// Clear history
+$("clearBtn").addEventListener("click", () => {
+
+    if (confirm("確定要清除所有抽籤紀錄嗎？")) {
+
+        try {
+            localStorage.removeItem(HISTORY_KEY);
+            renderHistory();
+        } catch (error) {
+            $("warning").textContent =
+                "無法清除瀏覽器紀錄。";
+        }
+
+    }
+
+});
+
+
+// Register events
+SELECT_IDS.forEach(id => {
+
+    $(id).addEventListener("change", updateTeams);
+
+});
+
+$("drawBtn").addEventListener("click", drawSpies);
+
+
+// Initialize
+loadPlayers();
+renderHistory();
+
+</script>
+
 </body>
 </html>
