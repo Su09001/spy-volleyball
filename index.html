@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#10131d" />
+  <title>間諜盃｜SPY VOLLEY</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark">SV<span>·</span></div>
+      <div class="brand-copy"><div class="eyebrow">VOLLEYBALL SOCIAL GAME</div><h1>間諜盃 <span>SPY VOLLEY</span></h1></div>
+      <button class="icon-btn" id="settingsShortcut" aria-label="設定">⚙</button>
+    </header>
+
+    <main>
+      <section class="hero panel">
+        <div class="hero-top"><span class="status-pill"><i></i> SYSTEM READY</span><span class="edition">MISSION 01</span></div>
+        <div class="hero-title"><span class="hero-kicker">WHO'S THE SPY?</span><h2>球場上，<br/>有人在演。</h2><p>完成抽選、識別臥底、揭開真相。</p></div>
+        <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="target"><span>SPY</span><b>?</b></div><div class="art-ball">🏐</div><span class="art-code">[ CLASSIFIED ]</span></div>
+        <div class="hero-stats"><div><strong id="playerCountHero">0</strong><span>名球員</span></div><div><strong id="missionCountHero">0</strong><span>已完成任務</span></div><div><strong id="spyCountHero">0</strong><span>間諜紀錄</span></div></div>
+      </section>
+
+      <section class="section-head"><div><span class="eyebrow">MISSION CONTROL</span><h2>任務控制台</h2></div><span class="round-tag" id="roundLabel">ROUND 01</span></section>
+      <section class="mission-panel panel">
+        <div class="mission-heading"><div class="mission-icon">🎯</div><div><h3>本場間諜抽選</h3><p>選擇本場出賽者，再啟動抽選。</p></div></div>
+        <div class="mission-options">
+          <label class="toggle-row"><span><b>排除上一場間諜</b><small>避免連續被抽中</small></span><input type="checkbox" id="excludeLast" checked><span class="toggle"></span></label>
+          <label class="toggle-row"><span><b>抽選前顯示機率</b><small>主辦人可檢視權重比例</small></span><input type="checkbox" id="showOdds"><span class="toggle"></span></label>
+        </div>
+        <div class="probability-box" id="probabilityBox" hidden></div>
+        <button class="primary-btn" id="startDraw"><span>開始抽選</span><span class="btn-arrow">↗</span></button>
+        <div class="draw-note">抽選結果僅在揭曉時顯示 · 請交由主辦人操作</div>
+      </section>
+
+      <section class="section-head"><div><span class="eyebrow">ROSTER</span><h2>本場出賽名單</h2></div><button class="text-btn" id="selectAll">全選</button></section>
+      <section class="roster-panel panel"><div class="roster-summary"><span id="selectedCount">已選 0 人</span><span>至少選 2 人</span></div><div id="rosterList" class="roster-list"></div><button class="outline-btn" id="addPlayerInline">＋ 新增球員</button></section>
+
+      <nav class="bottom-nav">
+        <button class="nav-item active" data-tab="mission"><span>🎯</span><small>抽選</small></button>
+        <button class="nav-item" data-tab="players"><span>👥</span><small>球員</small></button>
+        <button class="nav-item" data-tab="history"><span>📜</span><small>紀錄</small></button>
+        <button class="nav-item" data-tab="settings"><span>⚙️</span><small>設定</small></button>
+      </nav>
+    </main>
+  </div>
+
+  <!-- Player manager -->
+  <div class="modal" id="playerModal" aria-hidden="true"><div class="modal-card"><div class="modal-header"><div><span class="eyebrow">PLAYER DATABASE</span><h2>球員管理</h2></div><button class="close-btn" data-close="playerModal">×</button></div><div id="playerManagerList" class="manager-list"></div><div class="add-form"><input id="newPlayerName" maxlength="16" placeholder="輸入球員名稱"/><select id="newPlayerLevel"><option value="S">S｜戰力強</option><option value="A">A｜強</option><option value="B" selected>B｜中上</option><option value="C">C｜一般</option><option value="D">D｜新手</option></select><button class="primary-btn compact" id="addPlayer">新增球員 ＋</button></div><div class="modal-footnote">分級僅由主辦方設定。抽籤權重可在設定頁調整。</div></div></div>
+
+  <!-- History -->
+  <div class="modal" id="historyModal" aria-hidden="true"><div class="modal-card"><div class="modal-header"><div><span class="eyebrow">MISSION LOG</span><h2>抽選歷史</h2></div><button class="close-btn" data-close="historyModal">×</button></div><div id="historyList" class="history-list"></div><button class="outline-btn danger-outline" id="clearHistory">清除歷史紀錄</button></div></div>
+
+  <!-- Settings -->
+  <div class="modal" id="settingsModal" aria-hidden="true"><div class="modal-card"><div class="modal-header"><div><span class="eyebrow">SYSTEM SETTINGS</span><h2>抽選設定</h2></div><button class="close-btn" data-close="settingsModal">×</button></div><div class="settings-content"><p class="settings-intro">設定不同強度球員的抽中權重。權重越高，中籤機率越高。</p><div class="weight-grid" id="weightGrid"></div><label class="setting-row"><span><b>每場抽出間諜數</b><small>此版本支援單名間諜</small></span><select disabled><option>1 名</option></select></label><div class="settings-actions"><button class="outline-btn" id="exportData">匯出備份 JSON</button><button class="outline-btn" id="importData">匯入備份 JSON</button><input type="file" id="importFile" accept="application/json" hidden /></div><button class="outline-btn danger-outline" id="resetAll">重置全部資料</button></div></div></div>
+
+  <!-- Draw overlay -->
+  <div class="draw-overlay" id="drawOverlay" aria-hidden="true"><div class="draw-card"><div class="eyebrow">SECURE IDENTIFICATION</div><div class="scan-line"></div><div class="draw-wheel" id="drawWheel"><div class="wheel-label">TARGET<br/><b>?</b></div></div><div class="draw-status" id="drawStatus">正在掃描球員資料…</div><button class="primary-btn reveal-btn" id="revealBtn" hidden>揭曉身份</button><div class="spy-reveal" id="spyReveal" hidden><div class="classified">IDENTITY CONFIRMED</div><div class="spy-avatar">🕵️</div><h2 id="spyName">—</h2><p id="spyLevel">—</p><div class="reveal-actions"><button class="outline-btn" id="saveMission">儲存本場紀錄</button><button class="primary-btn" id="closeDraw">完成</button></div></div><button class="close-draw" id="cancelDraw">取消</button></div></div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
