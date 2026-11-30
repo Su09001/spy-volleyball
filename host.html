@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#132b26">
+<title>主持人抽籤｜間諜盃</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="eyebrow">VOLLEYBALL · SPY GAME</div>
+  <h1>間諜盃 <span>🏐</span></h1>
+  <p>有人在裝弱？兩隊各抽一位間諜。</p>
+</header>
+<section class="panel setup">
+<h2>① 選擇本場對戰組別</h2>
+<p class="hint">每隊選兩組，共 6 人。兩隊不可重複選組。</p>
+<div class="side-config">
+  <div class="side-box">
+    <h3>隊伍 1</h3>
+    <div class="selects"><select id="side1a"></select><select id="side1b"></select></div>
+    <div id="preview1" class="preview"></div>
+  </div>
+  <div class="vs">VS</div>
+  <div class="side-box">
+    <h3>隊伍 2</h3>
+    <div class="selects"><select id="side2a"></select><select id="side2b"></select></div>
+    <div id="preview2" class="preview"></div>
+  </div>
+</div>
+<button id="drawBtn" class="primary">🎲 同時抽出兩隊間諜</button>
+<div id="warning" class="warning"></div>
+</section>
+<section id="result" class="panel result hidden">
+<h2>② 本場間諜結果</h2>
+<div class="results">
+  <div class="spy-card" id="spy1"><div class="side-label">隊伍 1</div><div class="spy-photo"></div><div class="spy-name">—</div><div class="spy-meta"></div><div class="prob"></div></div>
+  <div class="spy-card" id="spy2"><div class="side-label">隊伍 2</div><div class="spy-photo"></div><div class="spy-name">—</div><div class="spy-meta"></div><div class="prob"></div></div>
+</div>
+<p class="result-note">主持人畫面：請勿直接投影或分享此頁給參賽者。</p>
+</section>
+<section class="panel history">
+<div class="history-head"><h2>抽籤紀錄</h2><button id="clearHistory" class="ghost">清除紀錄</button></div>
+<div id="historyList"><p class="hint">尚無紀錄。</p></div>
+</section>
+<footer>權重：S 6 · A 5 · B 4 · C 3 · D 1 ｜紀錄保存在這台裝置的瀏覽器</footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

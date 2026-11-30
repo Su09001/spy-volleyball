@@ -1,0 +1,95 @@
+{
+  "groups": {
+    "A": [
+      {
+        "name": "韻竹",
+        "level": "B"
+      },
+      {
+        "name": "岳岳",
+        "level": "S"
+      },
+      {
+        "name": "延承",
+        "level": "C"
+      }
+    ],
+    "B": [
+      {
+        "name": "怡安",
+        "level": "C"
+      },
+      {
+        "name": "柏九",
+        "level": "A"
+      },
+      {
+        "name": "兔兔",
+        "level": "C"
+      }
+    ],
+    "C": [
+      {
+        "name": "柏維",
+        "level": "S"
+      },
+      {
+        "name": "皮卡",
+        "level": "D"
+      },
+      {
+        "name": "馨葶",
+        "level": "A"
+      }
+    ],
+    "D": [
+      {
+        "name": "百翰",
+        "level": "B"
+      },
+      {
+        "name": "菁晶",
+        "level": "B"
+      },
+      {
+        "name": "阿剛",
+        "level": "B"
+      }
+    ],
+    "E": [
+      {
+        "name": "偲庭",
+        "level": "B"
+      },
+      {
+        "name": "豐茗",
+        "level": "A"
+      },
+      {
+        "name": "博年",
+        "level": "C"
+      }
+    ],
+    "F": [
+      {
+        "name": "建潤",
+        "level": "B"
+      },
+      {
+        "name": "建鋐",
+        "level": "B"
+      },
+      {
+        "name": "其亨",
+        "level": "B"
+      }
+    ]
+  },
+  "weights": {
+    "S": 6,
+    "A": 5,
+    "B": 4,
+    "C": 3,
+    "D": 1
+  }
+}
