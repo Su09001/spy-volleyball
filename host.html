@@ -621,18 +621,32 @@ function weightedDraw(players) {
 }
 
 
-// Display the selected spy
 function showSpy(cardId, player) {
 
     const card = $(cardId);
     const photo = card.querySelector(".photo");
 
+    // 每次抽籤建立新的識別編號
+    const drawId = String(
+        Number(card.dataset.drawId || 0) + 1
+    );
+
+    card.dataset.drawId = drawId;
+
+    // 清除上一張照片
     photo.replaceChildren();
 
-    // Default avatar
+    // 先顯示預設頭像
     photo.textContent = player.name.slice(0, 1);
 
-    // Load photo only after the player is selected
+    // 更新姓名及組別
+    card.querySelector(".spy-name").textContent =
+        player.name;
+
+    card.querySelector(".spy-group").textContent =
+        player.group + " 組";
+
+    // 載入球員照片
     if (player.photo) {
 
         const img = document.createElement("img");
@@ -640,24 +654,35 @@ function showSpy(cardId, player) {
         img.alt = player.name;
 
         img.onload = () => {
+
+            // 不是最新一次抽籤就忽略
+            if (card.dataset.drawId !== drawId) {
+                return;
+            }
+
             photo.replaceChildren(img);
+
         };
 
         img.onerror = () => {
-            // Keep default avatar if the photo is missing
+
+            // 忽略過期的照片載入錯誤
+            if (card.dataset.drawId !== drawId) {
+                return;
+            }
+
+            // 載入失敗時保留預設頭像
+            photo.textContent =
+                player.name.slice(0, 1);
+
         };
 
         img.src = player.photo;
 
     }
 
-    card.querySelector(".spy-name").textContent =
-        player.name;
-
-    card.querySelector(".spy-group").textContent =
-        player.group + " 組";
-
 }
+
 
 
 // Draw both spies
