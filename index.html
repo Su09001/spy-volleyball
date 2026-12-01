@@ -353,6 +353,30 @@ dialog button {
 
 }
 
+/* 參賽分組 */
+
+.team-section {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+}
+
+.team-section h3 {
+    margin: 0 0 12px;
+    color: var(--green);
+    font-size: 19px;
+}
+
+.team-section .media-box {
+    aspect-ratio: 16 / 9;
+}
+
+.team-section .media-caption {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+}
+
 </style>
 </head>
 
@@ -434,6 +458,7 @@ const EVENTS = [
 
         poster: "data/events/vol02-poster.jpg",
         groupPhoto: "data/events/vol02-group.jpg",
+        teams: "data/events/vol02-teams.jpg",
 
         video: "",
 
@@ -453,6 +478,7 @@ const EVENTS = [
 
         poster: "data/events/vol01-poster.jpg",
         groupPhoto: "data/events/vol01-group.jpg",
+        teams: "data/events/vol01-teams.jpg",
 
         video: "https://youtube.com/playlist?list=PLbnE739nh7QY&si=gwigW4srIWf1VGrD",
 
@@ -460,6 +486,7 @@ const EVENTS = [
     }
 
 ];
+
 
 
 // =====================================
@@ -774,6 +801,32 @@ function createEventCard(event) {
     );
 
     card.append(gallery);
+
+    // 參賽分組
+
+    const teamSection = el("section", "team-section");
+
+    const teamTitle = el(
+        "h3",
+        "",
+        "👥 參賽分組"
+    );
+
+    const teamMedia = createMedia(
+        event.teams,
+        "分組名單",
+        "👥"
+    );
+
+    teamMedia.querySelector(".media-caption").textContent =
+        "點擊圖片即可放大查看完整分組";
+
+    teamSection.append(
+        teamTitle,
+        teamMedia
+    );
+
+    card.append(teamSection);
 
     // 賽事影片
 
