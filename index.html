@@ -4,44 +4,353 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>間諜盃</title>
+<meta name="theme-color" content="#205a48">
+
+<title>間諜盃｜Volleyball Spy Game</title>
 
 <style>
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --green: #205a48;
+    --dark: #142c26;
+    --bg: #f4f3ed;
+    --border: #dfe5db;
+    --muted: #718078;
+}
+
 body {
     margin: 0;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: #f4f3ed;
-    color: #205a48;
-    font-family: system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+    font-family: system-ui, -apple-system,
+                 "Noto Sans TC", sans-serif;
+    line-height: 1.65;
+}
+
+.app {
+    max-width: 850px;
+    margin: auto;
+    padding: 16px;
+}
+
+/* 首頁標題 */
+
+header {
     text-align: center;
+    padding: 42px 0 35px;
 }
 
-.cover {
-    padding: 24px;
-}
-
-.label {
+.eyebrow {
     font-size: 12px;
-    letter-spacing: 4px;
-    font-weight: bold;
-}
-
-.ball {
-    font-size: 70px;
-    margin: 20px 0;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: var(--green);
 }
 
 h1 {
-    font-size: 48px;
-    margin: 10px 0;
+    font-size: 44px;
+    margin: 12px 0;
 }
 
-p {
-    font-size: 18px;
-    letter-spacing: 3px;
+header p {
+    color: var(--muted);
+    margin: 0;
+    letter-spacing: 2px;
+}
+
+.section-title {
+    font-size: 21px;
+    color: var(--green);
+    margin: 24px 0 14px;
+}
+
+/* 活動卡片 */
+
+.event-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 20px #00000006;
+}
+
+.event-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.event-header h2 {
+    margin: 0;
+    font-size: 25px;
+}
+
+.badge {
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    background: #dce8d5;
+    color: var(--green);
+}
+
+.badge.finished {
+    background: #eeeeea;
+    color: var(--muted);
+}
+
+.event-info {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.info-row {
+    font-size: 15px;
+}
+
+/* 賽事規則 */
+
+.rules {
+    background: #f4f7ef;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 20px;
+}
+
+.rules h3 {
+    font-size: 19px;
+    color: var(--green);
+    margin: 0 0 12px;
+}
+
+.rule-group {
+    border-top: 1px solid var(--border);
+    padding: 12px 0;
+}
+
+.rule-group h4 {
+    margin: 0 0 6px;
+    font-size: 16px;
+}
+
+.rule-group ul {
+    margin: 0;
+    padding-left: 1.4em;
+    color: #46554b;
+    font-size: 15px;
+}
+
+.rule-group li + li {
+    margin-top: 5px;
+}
+
+.motto {
+    text-align: center;
+    color: var(--green);
+    font-weight: 700;
+    padding: 10px 0 0;
+    font-size: 14px;
+}
+
+.motto small {
+    display: block;
+    color: var(--muted);
+    font-weight: 400;
+    margin-top: 4px;
+}
+
+/* 海報與合照 */
+
+.gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.media-item {
+    min-width: 0;
+    margin: 0;
+}
+
+.media-box {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 5;
+    background: #f4f7ef;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.media-box button {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+}
+
+.media-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.placeholder {
+    text-align: center;
+    color: var(--muted);
+    padding: 12px;
+}
+
+.placeholder b {
+    display: block;
+    color: var(--green);
+}
+
+.placeholder span {
+    display: block;
+    font-size: 30px;
+}
+
+.media-caption {
+    font-size: 13px;
+    color: var(--muted);
+    text-align: center;
+    margin: 10px 0 0;
+}
+
+/* 影片按鈕 */
+
+.video-button,
+.video-pending {
+    display: block;
+    margin-top: 20px;
+    padding: 15px 10px;
+    text-align: center;
+    border-radius: 12px;
+    font-size: 15px;
+}
+
+.video-button {
+    background: var(--green);
+    color: white;
+    text-decoration: none;
+    font-weight: 800;
+}
+
+.video-button:hover {
+    opacity: 0.85;
+}
+
+.video-pending {
+    background: #eaf0e6;
+    color: var(--muted);
+}
+
+/* 頁尾 */
+
+footer {
+    text-align: center;
+    padding: 20px 0 35px;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* 全螢幕圖片預覽 */
+
+dialog {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    background: #000e;
+    padding: 20px;
+}
+
+dialog[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+dialog img {
+    max-width: 100%;
+    max-height: 85vh;
+    object-fit: contain;
+}
+
+dialog button {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    background: transparent;
+    border: 0;
+    color: white;
+    font-size: 36px;
+    cursor: pointer;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* 手機版 */
+
+@media (max-width: 480px) {
+
+    .app {
+        padding: 12px;
+    }
+
+    header {
+        padding: 30px 0 25px;
+    }
+
+    h1 {
+        font-size: 38px;
+    }
+
+    .event-card {
+        padding: 15px;
+    }
+
+    .event-header h2 {
+        font-size: 21px;
+    }
+
+    .gallery {
+        gap: 8px;
+    }
+
+    .info-row,
+    .rule-group ul {
+        font-size: 14px;
+    }
+
+    .rules {
+        padding: 13px;
+    }
+
 }
 
 </style>
@@ -49,19 +358,497 @@ p {
 
 <body>
 
-<div class="cover">
+<main class="app">
 
-    <div class="label">
-        VOLLEYBALL · SPY GAME
-    </div>
+    <header>
 
-    <div class="ball">🏐</div>
+        <div class="eyebrow">
+            VOLLEYBALL · SPY GAME
+        </div>
 
-    <h1>間諜盃</h1>
+        <h1>🏐 間諜盃</h1>
 
-    <p>有人在裝弱？</p>
+        <p>有人在裝弱？</p>
 
-</div>
+    </header>
+
+    <section id="latest-section">
+
+        <h2 class="section-title">
+            最新活動
+        </h2>
+
+        <div id="latest-event"></div>
+
+    </section>
+
+    <section id="archive-section">
+
+        <h2 class="section-title">
+            歷屆活動
+        </h2>
+
+        <div id="archive-events"></div>
+
+    </section>
+
+    <footer>
+        VOLLEYBALL SPY GAME
+    </footer>
+
+</main>
+
+<!-- 全螢幕圖片預覽 -->
+
+<dialog id="lightbox"
+        aria-label="活動照片預覽">
+
+    <button id="closeLightbox"
+            aria-label="關閉照片">
+        &times;
+    </button>
+
+    <img id="lightboxImage" alt="活動照片">
+
+</dialog>
+
+<script>
+
+// =====================================
+// 活動資訊設定區
+// 新增屆數、修改照片或影片網址請改這裡
+// =====================================
+
+const EVENTS = [
+
+    {
+        edition: 2,
+        title: "第二屆間諜盃",
+
+        date: "2026.12.13（日）",
+        time: "09:00–12:00",
+        location: "612排球星球+",
+
+        startAt: "2026-12-13T09:00:00+08:00",
+        endAt: "2026-12-13T12:00:00+08:00",
+
+        poster: "data/events/vol02-poster.jpg",
+        groupPhoto: "data/events/vol02-group.jpg",
+
+        video: "",
+
+        rules: true
+    },
+
+    {
+        edition: 1,
+        title: "第一屆間諜盃",
+
+        date: "2026.06.27（六）",
+        time: "15:30–18:30",
+        location: "球魔方2.0排球館",
+
+        startAt: "2026-06-27T15:30:00+08:00",
+        endAt: "2026-06-27T18:30:00+08:00",
+
+        poster: "data/events/vol01-poster.jpg",
+        groupPhoto: "data/events/vol01-group.jpg",
+
+        video: "https://youtube.com/playlist?list=PLbnE739nh7QY&si=gwigW4srIWf1VGrD",
+
+        rules: false
+    }
+
+];
+
+
+// =====================================
+// 基礎工具
+// =====================================
+
+const $ = id => document.getElementById(id);
+
+function el(tag, cls, text) {
+
+    const node = document.createElement(tag);
+
+    if (cls) {
+        node.className = cls;
+    }
+
+    if (text !== undefined) {
+        node.textContent = text;
+    }
+
+    return node;
+
+}
+
+
+// =====================================
+// 全螢幕圖片預覽
+// =====================================
+
+const dialog = $("lightbox");
+
+function openLightbox(src, alt) {
+
+    $("lightboxImage").src = src;
+    $("lightboxImage").alt = alt;
+
+    dialog.showModal();
+
+    document.body.style.overflow = "hidden";
+
+}
+
+$("closeLightbox").onclick = () => {
+
+    dialog.close();
+
+};
+
+dialog.addEventListener("click", event => {
+
+    if (event.target === dialog) {
+        dialog.close();
+    }
+
+});
+
+dialog.addEventListener("close", () => {
+
+    document.body.style.overflow = "";
+
+    $("lightboxImage").removeAttribute("src");
+
+});
+
+
+// =====================================
+// 建立海報與合照
+// =====================================
+
+function createMedia(src, title, icon) {
+
+    const item = el("figure", "media-item");
+
+    const box = el("div", "media-box");
+
+    const placeholder = el("div", "placeholder");
+
+    placeholder.append(
+
+        el("span", "", icon),
+
+        el("b", "", title),
+
+        el("small", "", "敬請期待")
+
+    );
+
+    box.append(placeholder);
+
+    if (src) {
+
+        const button = el("button");
+
+        const img = el("img");
+
+        button.type = "button";
+
+        button.hidden = true;
+
+        button.setAttribute(
+            "aria-label", "放大" + title
+        );
+
+        img.alt = title;
+
+        img.loading = "eager";
+
+        // 照片成功載入後才顯示
+
+        img.onload = () => {
+
+            placeholder.hidden = true;
+
+            button.hidden = false;
+
+        };
+
+        // 照片不存在時顯示預留畫面
+
+        img.onerror = () => {
+
+            button.hidden = true;
+
+            placeholder.hidden = false;
+
+        };
+
+        button.onclick = () => {
+
+            openLightbox(src, title);
+
+        };
+
+        button.append(img);
+
+        box.append(button);
+
+        img.src = src;
+
+    }
+
+    item.append(
+
+        box,
+
+        el("figcaption", "media-caption", title)
+
+    );
+
+    return item;
+
+}
+
+
+// =====================================
+// 第二屆賽事規則
+// 未來修改規則請改這裡
+// =====================================
+
+function createRules() {
+
+    const rules = el("section", "rules");
+
+    rules.innerHTML = `
+
+        <h3>📋 賽事規則</h3>
+
+        <div class="rule-group">
+
+            <h4>🏐 比賽規則</h4>
+
+            <ul>
+
+                <li>
+                    採用女網混排規則
+                </li>
+
+                <li>
+                    單局搶 21 分，無 Deuce，
+                    先達 21 分者獲勝
+                </li>
+
+            </ul>
+
+        </div>
+
+        <div class="rule-group">
+
+            <h4>🕵️ 間諜玩法</h4>
+
+            <ul>
+
+                <li>
+                    每場賽前，雙方各隨機抽出
+                    <strong>1 位間諜</strong>
+                </li>
+
+                <li>
+                    間諜須隱藏身分，
+                    暗中干擾己方表現
+                </li>
+
+                <li>
+                    比賽結束後，由
+                    <strong>落敗隊伍投票</strong>，
+                    找出藏在隊伍中的間諜
+                </li>
+
+            </ul>
+
+        </div>
+
+        <div class="motto">
+
+            贏球靠實力，抓間諜靠觀察。
+
+            <small>
+                你的隊友，真的只是失誤嗎？
+            </small>
+
+        </div>
+
+    `;
+
+    return rules;
+
+}
+
+
+// =====================================
+// 建立活動卡片
+// =====================================
+
+function createEventCard(event) {
+
+    const card = el("article", "event-card");
+
+    const header = el("div", "event-header");
+
+    const now = Date.now();
+
+    const finished =
+        now >= Date.parse(event.endAt);
+
+    const started =
+        now >= Date.parse(event.startAt);
+
+    const status = finished
+        ? "已結束"
+        : started
+            ? "進行中"
+            : "即將舉辦";
+
+    header.append(
+
+        el("h2", "", event.title),
+
+        el(
+            "span",
+            finished ? "badge finished" : "badge",
+            status
+        )
+
+    );
+
+    const info = el("div", "event-info");
+
+    info.append(
+
+        el(
+            "div",
+            "info-row",
+            "📅 " + event.date + " " + event.time
+        ),
+
+        el(
+            "div",
+            "info-row",
+            "📍 " + event.location
+        )
+
+    );
+
+    card.append(header, info);
+
+    // 只有 rules 為 true 的活動才顯示規則
+
+    if (event.rules) {
+
+        card.append(createRules());
+
+    }
+
+    // 海報與合照
+
+    const gallery = el("div", "gallery");
+
+    gallery.append(
+
+        createMedia(
+            event.poster,
+            "活動海報",
+            "🖼️"
+        ),
+
+        createMedia(
+            event.groupPhoto,
+            "活動合照",
+            "📸"
+        )
+
+    );
+
+    card.append(gallery);
+
+    // 賽事影片
+
+    if (event.video) {
+
+        const link = el(
+            "a",
+            "video-button",
+            "▶ 觀看賽事影片"
+        );
+
+        link.href = event.video;
+
+        link.target = "_blank";
+
+        link.rel = "noopener noreferrer";
+
+        card.append(link);
+
+    } else {
+
+        card.append(
+
+            el(
+                "div",
+                "video-pending",
+                "🎬 賽事影片・敬請期待"
+            )
+
+        );
+
+    }
+
+    return card;
+
+}
+
+
+// =====================================
+// 顯示所有活動
+// =====================================
+
+function renderEvents() {
+
+    const events = [...EVENTS].sort(
+        (a, b) => b.edition - a.edition
+    );
+
+    $("latest-event").replaceChildren();
+
+    $("archive-events").replaceChildren();
+
+    events.forEach((event, index) => {
+
+        const target = index === 0
+            ? "latest-event"
+            : "archive-events";
+
+        $(target).append(
+            createEventCard(event)
+        );
+
+    });
+
+    $("latest-section").hidden =
+        events.length === 0;
+
+    $("archive-section").hidden =
+        events.length <= 1;
+
+}
+
+renderEvents();
+
+</script>
 
 </body>
 </html>
